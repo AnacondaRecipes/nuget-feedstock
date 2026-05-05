@@ -1,0 +1,51 @@
+{% set name = "nuget" %}
+{% set version = "6.14.3" %}
+
+# LICENSE.txt is pinned to a specific NuGet/NuGet.Client commit so the SHA256
+# is reproducible; the file content (Apache-2.0 + .NET Foundation copyright)
+# does not change across nuget.exe releases.
+{% set license_commit = "01526febb05abca3b0004781c21c386bbe1b1286" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  - url: https://dist.nuget.org/win-x86-commandline/v{{ version }}/nuget.exe  # [win]
+    fn: nuget.exe                                                              # [win]
+    sha256: 8103c5666f63528d9fec59b53c5ae4b6feed7c8aec2930e344e870375f408a90   # [win]
+  - url: https://raw.githubusercontent.com/NuGet/NuGet.Client/{{ license_commit }}/LICENSE.txt  # [win]
+    fn: LICENSE.txt                                                                              # [win]
+    sha256: f1e3c903178e459ebd0c25d2dc65ebf11163c0a0d3ae46690943dffd5813040e                     # [win]
+
+build:
+  number: 0
+  skip: True  # [not win]
+  binary_relocation: False
+  ignore_run_exports:
+    - '*'
+
+requirements:
+  build: []
+  run: []
+
+test:
+  commands:
+    - nuget help
+
+about:
+  home: https://www.nuget.org/
+  license: Apache-2.0
+  license_family: Apache
+  license_file: LICENSE.txt
+  summary: NuGet command-line tool for managing NuGet packages
+  description: |
+    NuGet is the package manager for .NET. This package provides the
+    standalone nuget.exe command-line client for restoring, packing,
+    and publishing NuGet packages.
+  dev_url: https://github.com/NuGet/NuGet.Client
+  doc_url: https://learn.microsoft.com/en-us/nuget/reference/nuget-exe-cli-reference
+
+extra:
+  recipe-maintainers:
+    - xkong-anaconda
